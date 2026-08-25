@@ -210,6 +210,96 @@ TEX = {
     "raw_pizza": RAW_PIZZA,
 }
 
+# --- Tomaten-Crop: 4 Wachstumsstadien (Cross-Modelle) ---
+# Zusätzliche Palette: helle/halbtransparente Sprösslinge, reine Stängel
+PAL.update({
+    "i": T("4c8b3f"),   # dunkler Stängel
+    "I": T("66a052"),   # Stängel hell
+    "t": (90, 170, 80, 255),    # zartes Blatt
+    "T": (130, 195, 110, 255),  # helles Blatt
+})
+
+CROP_STAGE0 = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "......tt........",
+    ".....tIt........",
+    ".....tiit.......",
+    "......ii........",
+    "......ii........",
+    "......II........",
+    "................",
+    "................",
+    "................",
+]
+
+CROP_STAGE1 = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "....T...T.......",
+    "...tIt.tIt......",
+    "..t.I.t.I.t.....",
+    "...tIitiIiit....",
+    "....iItiIi......",
+    ".....iii........",
+    ".....iIi........",
+    "....t.i.t.......",
+    "...ti.Ii.it.....",
+    "....III.........",
+    "................",
+    "................",
+]
+
+CROP_STAGE2 = [
+    "................",
+    "................",
+    "..G.....G.......",
+    ".gIg...gIg..T...",
+    ".I.g.g.I.g.tIt..",
+    "..g.Ig.g.I..t...",
+    "...giIgiIig.....",
+    "....iIGGIi......",
+    "...GiIiiiIG.....",
+    "..gI..iii..Ig...",
+    ".I.g..iIi..g.I..",
+    "....g.iIi.g.....",
+    "...tg.IiI.gt....",
+    "....IIItIII.....",
+    ".....III........",
+    "................",
+]
+
+CROP_STAGE3 = [
+    "................",
+    "..rR.rR.rR......",
+    ".dRRdRRdRRd.T...",
+    ".rRgrRgrRgrtIt..",
+    ".g.R.g.R.g..t...",
+    "..R.gR.g.R......",
+    "...RgiRgiRg.....",
+    "..rriIGGIirr....",
+    ".rdRiIiiiIRdr...",
+    "..rgR.iii.Rgr...",
+    ".g.Rg.iIi.gR.g..",
+    "....g.iIi.g.....",
+    "...tg.IiI.gt....",
+    "....IIItIII.....",
+    ".....III........",
+    "................",
+]
+
+TEX["tomato_crop_stage0"] = CROP_STAGE0
+TEX["tomato_crop_stage1"] = CROP_STAGE1
+TEX["tomato_crop_stage2"] = CROP_STAGE2
+TEX["tomato_crop_stage3"] = CROP_STAGE3
+
 def _chunk(tag, data):
     c = tag + data
     return struct.pack(">I", len(data)) + c + struct.pack(">I", zlib.crc32(c) & 0xFFFFFFFF)
@@ -236,6 +326,9 @@ def save_png(path, rows):
 if __name__ == "__main__":
     for name, rows in TEX.items():
         assert all(len(r) == 16 for r in rows) and len(rows) == 16, name
-        save_png(os.path.join(OUT, name + ".png"), rows)
+        # Crop-/Block-Texturen gehören ins block/-Verzeichnis
+        out_dir = os.path.join(OUT.rsplit("/item", 1)[0], "block") \
+            if name.startswith(("tomato_crop",)) else OUT
+        save_png(os.path.join(out_dir, name + ".png"), rows)
     print(f"\n{len(TEX)} Texturen generiert.")
 

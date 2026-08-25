@@ -1,5 +1,6 @@
 package de.jamie.pizzamod;
 
+import de.jamie.pizzamod.block.ModBlocks;
 import de.jamie.pizzamod.item.ModItems;
 import de.jamie.pizzamod.recipe.ModRecipes;
 import net.fabricmc.api.ModInitializer;
@@ -17,6 +18,7 @@ public class PizzaMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModItems.init();
+		ModBlocks.init();
 		ModRecipes.init();
 		LOGGER.info("PizzaCraft geladen! Mangia! 🍕");
 	}

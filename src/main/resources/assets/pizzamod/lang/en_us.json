@@ -1,6 +1,8 @@
 {
 	"itemGroup.pizzamod.pizza": "PizzaCraft",
 
+	"block.pizzamod.tomato_crop": "Tomato Crop",
+
 	"item.pizzamod.tomato": "Tomato",
 	"item.pizzamod.flour": "Flour",
 	"item.pizzamod.dough": "Dough",

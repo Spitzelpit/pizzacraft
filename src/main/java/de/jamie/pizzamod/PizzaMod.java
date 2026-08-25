@@ -20,6 +20,8 @@ public class PizzaMod implements ModInitializer {
 		ModItems.init();
 		ModBlocks.init();
 		ModRecipes.init();
+		// M2: Tomaten sind kompostierbar (30 %, wie Karotten-/Kartoffel-Zuchtprodukte)
+		ModBlocks.registerComposting();
 		LOGGER.info("PizzaCraft geladen! Mangia! 🍕");
 	}
 

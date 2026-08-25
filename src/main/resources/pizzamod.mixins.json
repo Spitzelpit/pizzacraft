@@ -3,7 +3,8 @@
 	"package": "de.jamie.pizzamod.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"PizzaServerMixin"
+		"PizzaServerMixin",
+		"ComposterBlockAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

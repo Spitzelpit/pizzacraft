@@ -26,6 +26,16 @@ public final class ModBlocks {
         return Registry.register(BuiltInRegistries.BLOCK, PizzaMod.id(name), block);
     }
 
+    /**
+     * M2: Tomate kompostierbar machen (Chance 0.3 = wie Karotten/Kartoffeln).
+     * Vanillas COMPOSTABLES-Map ist private – Zugriff über den Accessor-Mixin.
+     */
+    @SuppressWarnings("UnstableApiUsage")
+    public static void registerComposting() {
+        de.jamie.pizzamod.mixin.ComposterBlockAccessor.pizzamod$getCompostables()
+                .put(de.jamie.pizzamod.item.ModItems.TOMATO, 0.3F);
+    }
+
     public static void init() {
         // Registrierung passiert in den static-Feldern; Aufruf stellt Reihenfolge sicher.
     }

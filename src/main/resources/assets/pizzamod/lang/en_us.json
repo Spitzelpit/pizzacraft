@@ -1,0 +1,12 @@
+{
+	"itemGroup.pizzamod.pizza": "PizzaCraft",
+
+	"item.pizzamod.tomato": "Tomato",
+	"item.pizzamod.flour": "Flour",
+	"item.pizzamod.dough": "Dough",
+	"item.pizzamod.tomato_sauce": "Tomato Sauce",
+	"item.pizzamod.cheese": "Cheese",
+	"item.pizzamod.salami_slice": "Salami Slice",
+	"item.pizzamod.mushroom_slice": "Mushroom Slices",
+	"item.pizzamod.raw_pizza": "Raw Pizza"
+}

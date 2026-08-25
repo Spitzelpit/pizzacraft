@@ -1,0 +1,22 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"item": "pizzamod:flour"
+		},
+		{
+			"item": "pizzamod:flour"
+		},
+		{
+			"item": "minecraft:potion",
+			"nbt": {
+				"Potion": "minecraft:water"
+			}
+		}
+	],
+	"result": {
+		"item": "pizzamod:dough",
+		"count": 2
+	}
+}

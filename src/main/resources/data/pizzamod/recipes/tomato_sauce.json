@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"item": "pizzamod:tomato"
+		},
+		{
+			"item": "pizzamod:tomato"
+		},
+		{
+			"item": "pizzamod:tomato"
+		}
+	],
+	"result": {
+		"item": "pizzamod:tomato_sauce",
+		"count": 1
+	}
+}

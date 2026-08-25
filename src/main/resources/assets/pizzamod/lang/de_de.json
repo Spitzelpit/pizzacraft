@@ -1,0 +1,12 @@
+{
+	"itemGroup.pizzamod.pizza": "PizzaCraft",
+
+	"item.pizzamod.tomato": "Tomate",
+	"item.pizzamod.flour": "Mehl",
+	"item.pizzamod.dough": "Teig",
+	"item.pizzamod.tomato_sauce": "Tomatensauce",
+	"item.pizzamod.cheese": "Käse",
+	"item.pizzamod.salami_slice": "Salamischeibe",
+	"item.pizzamod.mushroom_slice": "Pilzscheiben",
+	"item.pizzamod.raw_pizza": "Rohe Pizza"
+}

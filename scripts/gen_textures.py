@@ -35,6 +35,8 @@ PAL = {
     "u": T("8d6e63"), "U": T("a1887f"), "n": T("efebe9"), "N": T("ffffff"), "q": T("6d4c41"),
     # raw pizza
     "C": T("d9a066"), "c": T("b07b45"), "z": T("e8c39e"),
+    # sauce jar
+    "L": T("9e9e9e"), "l": T("616161"), "V": T("9fbcd4"), "F": T("dcebf7"),
 }
 
 # --- Tomate: runde rote Frucht mit grünem Stiel ---
@@ -97,22 +99,22 @@ DOUGH = [
     "................",
 ]
 
-# --- Tomatensauce: Glas/Tiegel mit roter Sauce ---
+# --- Tomatensauce: Einweckglas mit Deckel, roter Sauce, Etikett ---
 SAUCE = [
     "................",
     "................",
-    "....kkkkkkkk....",
-    "....kggggggg....",
-    "....kOOOOOOk....",
-    "....kOkOkOOk....",
-    "....kOOOOOOk....",
-    "....kOkOkOOk....",
-    "....kOOOOOOk....",
-    "....kOkOkOOk....",
-    "....kOOOOOOk....",
-    "....kkkkkkkk....",
-    "................",
-    "................",
+    ".....llllll.....",
+    "....LLLLLLLL....",
+    "....VVVVVVVV....",
+    "....VooooooV....",
+    "....VooooooV....",
+    "....VoFFFFFoV...",
+    "....VoFoooFoV...",
+    "....VoFFFFFoV...",
+    "....VooooooV....",
+    "....VooooooV....",
+    "....VVVVVVVV....",
+    ".....llllll.....",
     "................",
     "................",
 ]

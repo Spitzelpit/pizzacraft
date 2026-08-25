@@ -1,6 +1,7 @@
 package de.jamie.pizzamod;
 
 import de.jamie.pizzamod.item.ModItems;
+import de.jamie.pizzamod.recipe.ModRecipes;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -16,6 +17,7 @@ public class PizzaMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModItems.init();
+		ModRecipes.init();
 		LOGGER.info("PizzaCraft geladen! Mangia! 🍕");
 	}
 

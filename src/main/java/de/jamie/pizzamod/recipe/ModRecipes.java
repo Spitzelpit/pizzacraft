@@ -28,8 +28,8 @@ public final class ModRecipes {
                 @Override
                 public DoughRecipe fromJson(ResourceLocation id, JsonObject json) {
                     String group = GsonHelper.getAsString(json, "group", "");
-                    CraftingBookCategory category = CraftingBookCategory.valueOf(
-                            GsonHelper.getAsString(json, "category", CraftingBookCategory.MISC.name()));
+                    CraftingBookCategory category = CraftingBookCategory.CODEC.byName(
+                            GsonHelper.getAsString(json, "category", null), CraftingBookCategory.MISC);
                     NonNullList<Ingredient> ingredients = itemsFromJson(
                             GsonHelper.getAsJsonArray(json, "ingredients"));
                     if (ingredients.isEmpty()) {

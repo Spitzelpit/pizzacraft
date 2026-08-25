@@ -11,15 +11,37 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.level.Level;
 
 /**
- * Shapeless-Rezept, das bei Wasserflaschen die leere Flasche zurückgibt.
+ * Shapeless-Rezept, das nur mit WASSERflaschen passt und beim Craften
+ * die leere Flasche zurückgibt. (Vanilla 1.20.1 hat keine NBT-Zutaten,
+ * deshalb prüfen wir das NBT hier selbst.)
  */
 public class DoughRecipe extends ShapelessRecipe {
 
     public DoughRecipe(ResourceLocation id, String group, CraftingBookCategory category,
                        ItemStack result, NonNullList<Ingredient> ingredients) {
         super(id, group, category, result, ingredients);
+    }
+
+    @Override
+    public boolean matches(CraftingContainer container, Level level) {
+        if (!super.matches(container, level)) {
+            return false;
+        }
+        // Genau eine Flasche, und sie muss eine Wasserflasche sein
+        boolean foundWaterBottle = false;
+        for (int i = 0; i < container.getContainerSize(); i++) {
+            ItemStack stack = container.getItem(i);
+            if (stack.getItem() instanceof PotionItem) {
+                if (PotionUtils.getPotion(stack) != Potions.WATER || foundWaterBottle) {
+                    return false;
+                }
+                foundWaterBottle = true;
+            }
+        }
+        return foundWaterBottle;
     }
 
     @Override

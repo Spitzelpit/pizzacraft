@@ -19,6 +19,7 @@ public class PizzaMod implements ModInitializer {
 	public void onInitialize() {
 		ModItems.init();
 		ModBlocks.init();
+		de.jamie.pizzamod.block.entity.ModBlockEntities.init();
 		ModRecipes.init();
 		// M2: Tomaten sind kompostierbar (30 %, wie Karotten-/Kartoffel-Zuchtprodukte)
 		ModBlocks.registerComposting();

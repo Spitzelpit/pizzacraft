@@ -36,6 +36,10 @@ public final class ModItems {
     // --- Rohe Pizza (wird in M7 im Ofen gebacken) ---
     public static final Item RAW_PIZZA = register("raw_pizza", simple());
 
+    // --- M3: Mühlstein (BlockItem) ---
+    public static final Item MILLSTONE = Registry.register(BuiltInRegistries.ITEM,
+            PizzaMod.id("millstone"), new BlockItem(ModBlocks.MILLSTONE, new Item.Properties()));
+
     // --- Eigene Creative-Tab ---
     public static final CreativeModeTab PIZZA_TAB = FabricItemGroup.builder()
             .icon(() -> new ItemStack(TOMATO))
@@ -49,6 +53,7 @@ public final class ModItems {
                 output.accept(SALAMI_SLICE);
                 output.accept(MUSHROOM_SLICE);
                 output.accept(RAW_PIZZA);
+                output.accept(ModBlocks.MILLSTONE);
             })
             .build();
 

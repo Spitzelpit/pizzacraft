@@ -22,6 +22,14 @@ public final class ModBlocks {
                     .instabreak()
                     .sound(SoundType.CROP)));
 
+    // --- M3: Mühlstein ---
+    public static final Block MILLSTONE = register("millstone",
+            new MillstoneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F, 7.0F)
+                    .sound(SoundType.DEEPSLATE)));
+
     private static Block register(String name, Block block) {
         return Registry.register(BuiltInRegistries.BLOCK, PizzaMod.id(name), block);
     }

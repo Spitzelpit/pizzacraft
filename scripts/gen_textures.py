@@ -300,6 +300,97 @@ TEX["tomato_crop_stage1"] = CROP_STAGE1
 TEX["tomato_crop_stage2"] = CROP_STAGE2
 TEX["tomato_crop_stage3"] = CROP_STAGE3
 
+# --- M3 Mühlstein: Stein-Texturen (prozedural, deterministisch) ---
+PAL.update({
+    "X": T("5c5c5c"),   # Kante / dunkel
+    "x": T("8a8a8a"),   # Steinmittelton
+    "v": T("767676"),   # Steindunkel
+    "Q": T("adadad"),   # Steinhell
+    "H": T("3a3a3a"),   # Fuge / Mahlloch
+})
+
+import math as _math
+
+
+def _millstone_top():
+    """Runder Mahlstein von oben: Rand, Rillen radial + Ringe, Mittelloch."""
+    rows = []
+    for y in range(16):
+        row = ""
+        for x in range(16):
+            if x == 0 or x == 15 or y == 0 or y == 15:
+                row += "X"
+                continue
+            dx, dy = x - 7.5, y - 7.5
+            r = _math.hypot(dx, dy)
+            if r > 7.3:
+                row += "X"
+            elif r < 1.8:
+                row += "H"
+            else:
+                seg = (((_math.atan2(dy, dx) + _math.pi) / (2 * _math.pi)) * 8)
+                frac = seg - _math.floor(seg)
+                ring = int(r) % 2
+                if frac < 0.16:
+                    row += "H"
+                elif ring == 1 and r > 3.2:
+                    row += "v"
+                else:
+                    row += "Q" if ring == 0 else "x"
+        rows.append(row)
+    return rows
+
+
+def _millstone_side():
+    """Steinbruch-Optik an den Seiten: Bänder mit versetzten Fugen."""
+    rows = []
+    mortar_rows = {0, 15}
+    band_bounds = [(1, 5), (5, 10), (10, 15)]
+    for y in range(16):
+        row = ""
+        band = next(i for i, (a, b) in enumerate(band_bounds) if a <= y < b) \
+            if y not in mortar_rows else -1
+        for x in range(16):
+            if y in mortar_rows:
+                row += "X"
+            elif y in (5, 10):
+                row += "H"
+            else:
+                off = band * 4
+                if (x + off) % 8 == 0:
+                    row += "H"
+                elif (x * 3 + y * 7 + band * 2) % 11 == 0:
+                    row += "v"
+                elif (x + y * 3) % 13 == 0:
+                    row += "Q"
+                else:
+                    row += "x"
+        rows.append(row)
+    return rows
+
+
+def _millstone_bottom():
+    """Unterseite: schlichtes Steinmuster."""
+    rows = []
+    for y in range(16):
+        row = ""
+        for x in range(16):
+            if x == 0 or x == 15 or y == 0 or y == 15:
+                row += "X"
+            elif (x * 5 + y * 3) % 9 == 0:
+                row += "v"
+            elif (x * 2 + y * 5) % 14 == 0:
+                row += "Q"
+            else:
+                row += "x"
+        rows.append(row)
+    return rows
+
+
+TEX["millstone_top"] = _millstone_top()
+TEX["millstone_side"] = _millstone_side()
+TEX["millstone_bottom"] = _millstone_bottom()
+
 def _chunk(tag, data):
     c = tag + data
     return struct.pack(">I", len(data)) + c + struct.pack(">I", zlib.crc32(c) & 0xFFFFFFFF)
@@ -328,7 +419,7 @@ if __name__ == "__main__":
         assert all(len(r) == 16 for r in rows) and len(rows) == 16, name
         # Crop-/Block-Texturen gehören ins block/-Verzeichnis
         out_dir = os.path.join(OUT.rsplit("/item", 1)[0], "block") \
-            if name.startswith(("tomato_crop",)) else OUT
+            if name.startswith(("tomato_crop", "millstone")) else OUT
         save_png(os.path.join(out_dir, name + ".png"), rows)
     print(f"\n{len(TEX)} Texturen generiert.")
 
